@@ -1,1 +1,409 @@
-
+.tile b{display:block;font-size:1.4rem}.tile small{color:var(--mute)}
+.tile.locked{opacity:.5;cursor:not-allowed}.tile.done{border-color:var(--ok)}
+.tile .st{float:right;font-size:1.4rem}
+.unit-lock{--lock-color:#8a5b2e;position:relative;isolation:isolate;float:right;display:grid;place-items:center;width:44px;height:38px;margin:9px 5px 8px 12px;border-radius:9px;background:var(--lock-color);color:#fff;font-size:21px;line-height:1;box-shadow:0 3px 6px rgba(0,0,0,.2)}
+.unit-lock::before{content:"";position:absolute;z-index:-1;top:-12px;left:12px;width:20px;height:18px;border:4px solid var(--lock-color);border-bottom:0;border-radius:12px 12px 0 0;transition:transform .18s ease,left .18s ease}
+.unit-lock.open::before,.unit-lock.done::before{left:21px;transform:rotate(28deg);transform-origin:left bottom}
+.unit-lock.done{background:var(--ok)}
+.lock-check{position:absolute;right:-7px;top:-8px;display:grid!important;place-items:center;width:18px;height:18px;border:2px solid var(--card);border-radius:50%;background:var(--ok);color:#fff;font-size:12px!important}
+button{font:inherit;color:inherit}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:bold}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.landing{min-height:72vh;display:grid;place-items:center;text-align:center}
+.landing-card{width:min(680px,100%);padding:clamp(28px,7vw,64px) 24px;border:3px solid var(--line);border-radius:30px;background:radial-gradient(circle at 50% 0%,rgba(216,155,0,.16),transparent 50%),var(--card);box-shadow:0 20px 50px rgba(43,42,51,.13)}
+.landing-art{font-size:clamp(64px,15vw,112px);line-height:1.2;filter:drop-shadow(0 10px 10px rgba(43,42,51,.2));animation:landing-bob 2s ease-in-out infinite alternate}
+@keyframes landing-bob{to{transform:translateY(-10px) rotate(3deg)}}
+.landing-card h1{font-size:clamp(2rem,7vw,3.5rem);margin:.3em 0}
+.mode-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:26px}
+.mode-card{min-height:190px;text-align:center;font-size:1.3rem}
+.mode-card .mode-icon{display:block;font-size:3.6rem;margin-bottom:8px}
+.mode-card small{display:block;font-size:.9rem;font-weight:normal;margin-top:8px}
+.level-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.level-heading h1{flex:1}
+.bonus-tile{min-height:100px;text-align:center}
+.magnifier{display:block;font-size:2.8rem;line-height:1.1;margin:0 auto 5px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.bonus-tile.locked{opacity:.55}
+.bonus-tile.done{border-color:var(--ok)}
+.lock-modal{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(20,18,28,.78);backdrop-filter:blur(7px)}
+.lock-modal.hide{display:none!important}
+.lock-dialog{position:relative;width:min(540px,96vw);max-height:94vh;overflow:auto;padding:24px;border:3px solid var(--line);border-radius:26px;background:var(--card);text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.4);animation:lock-enter .24s ease-out}
+@keyframes lock-enter{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.lock-close{position:absolute;z-index:5;top:10px;right:10px;width:42px;height:42px;border:0;border-radius:50%;background:var(--ink);color:var(--card);font-size:22px;cursor:pointer}
+.lock-close:focus-visible{outline:3px solid var(--selb);outline-offset:3px}
+.lock-dialog h2{position:relative;z-index:2;margin:12px 0 4px;font-size:2rem}
+.lock-dialog p{position:relative;z-index:2;margin:4px 0;color:var(--mute)}
+.lock-scene{--lock-color:#9a5d10;position:relative;isolation:isolate;height:260px;max-width:440px;margin:10px auto 16px;overflow:hidden;border:2px solid rgba(43,42,51,.08);border-radius:22px;background:linear-gradient(180deg,#e8f4ff,#bfd6e8);perspective:700px}
+.lock-scene.theme-1{background:linear-gradient(180deg,#202c4b,#8296ba)}
+.lock-scene.theme-2{background:linear-gradient(180deg,#d8f0ff,#8bc4ed)}
+.lock-scene.theme-3{background:linear-gradient(180deg,#ffe6b2,#d28c53)}
+.lock-scene.theme-4{background:linear-gradient(180deg,#bfe6ff 0 64%,#f8fcff 64%)}
+.lock-scene.theme-5{background:linear-gradient(180deg,#d7f0c7,#76a967)}
+.lock-scene.theme-6{background:linear-gradient(180deg,#dff8e7,#8dd1a1)}
+.lock-scene.theme-7{background:linear-gradient(180deg,#d9edfa,#91b4cf)}
+.lock-scene.theme-8{background:linear-gradient(180deg,#fff0c4,#e9a248)}
+.lock-scene.theme-9{background:linear-gradient(180deg,#ffe4cf,#eb9d6a)}
+.lock-scene.theme-10{background:linear-gradient(180deg,#b9e4ff,#819bd6)}
+.lock-prop{position:absolute;z-index:2;display:grid;place-items:center;font-size:clamp(27px,8vw,43px);line-height:1;filter:drop-shadow(0 4px 3px rgba(0,0,0,.2));will-change:transform}
+.lock-prop-0{left:9%;top:18%;animation:lock-float-a 2.5s ease-in-out infinite alternate}
+.lock-prop-1{right:10%;top:15%;animation:lock-float-b 2.8s ease-in-out -1s infinite alternate}
+.lock-prop-2{left:13%;bottom:12%;animation:lock-float-b 2.3s ease-in-out -.6s infinite alternate}
+.lock-prop-3{right:13%;bottom:10%;animation:lock-float-a 2.7s ease-in-out -1.3s infinite alternate}
+@keyframes lock-float-a{to{transform:translate(8px,-13px) rotate(12deg)}}
+@keyframes lock-float-b{to{transform:translate(-7px,-17px) rotate(-10deg)}}
+.lock-hero{position:absolute;z-index:1;left:50%;top:50%;width:142px;height:176px;transform:translate(-50%,-43%);animation:lock-hover 2.2s ease-in-out infinite alternate;filter:drop-shadow(0 12px 9px rgba(0,0,0,.25))}
+@keyframes lock-hover{to{translate:0 -8px}}
+.lock-hero svg{width:100%;height:100%;overflow:visible}
+.lock-shackle{fill:none;stroke:var(--lock-color);stroke-width:12;stroke-linecap:round;transform-origin:70px 77px;animation:shackle-rattle 2.4s ease-in-out infinite}
+@keyframes shackle-rattle{0%,82%,100%{transform:rotate(0)}86%{transform:rotate(-7deg)}90%{transform:rotate(6deg)}94%{transform:rotate(-3deg)}}
+.lock-body{fill:var(--lock-color);stroke:rgba(255,255,255,.78);stroke-width:3}
+.lock-icon{font-size:34px}
+.theme-1 .lock-prop-0,.theme-1 .lock-prop-1{filter:drop-shadow(0 0 7px rgba(246,231,155,.8))}
+.theme-2 .lock-prop-2{animation:school-bounce 1.5s ease-in-out infinite alternate}
+@keyframes school-bounce{to{transform:translateY(-14px) rotate(8deg)}}
+.theme-3 .lock-prop-0,.theme-3 .lock-prop-2{animation:leaf-tumble 3.4s linear infinite}
+@keyframes leaf-tumble{to{transform:translate(18px,24px) rotate(140deg)}}
+.theme-4 .lock-prop-0{animation:santa-wave .9s ease-in-out infinite alternate}
+@keyframes santa-wave{to{transform:rotate(14deg) translateY(-5px)}}
+.theme-4 .lock-prop-1{animation:reindeer-hop 1.8s ease-in-out infinite}
+@keyframes reindeer-hop{0%,100%{transform:translateY(2px)}50%{transform:translateY(-17px)}}
+.theme-4 .lock-prop-2{left:24%;bottom:7%;animation:sleigh-land 3.8s ease-in-out infinite}
+@keyframes sleigh-land{0%{transform:translate(-55px,-30px) rotate(-10deg)}40%{transform:translate(0,4px) rotate(0)}55%{transform:translate(0,-5px)}70%,100%{transform:translate(0,3px)}}
+.theme-4 .lock-prop-3{animation:snow-drift 4s linear infinite}
+@keyframes snow-drift{to{transform:translateY(70px) rotate(100deg)}}
+.theme-5 .lock-prop-0,.theme-5 .lock-prop-1{animation:animal-peek 2.4s ease-in-out infinite alternate}
+@keyframes animal-peek{to{transform:translateY(-10px) scale(1.08)}}
+.theme-6 .lock-prop-0{animation:heart-beat 1.1s ease-in-out infinite}
+@keyframes heart-beat{50%{transform:scale(1.22)}}
+.theme-7 .lock-prop-2{animation:vehicle-roll 3s ease-in-out infinite alternate}
+@keyframes vehicle-roll{to{transform:translateX(45px) rotate(8deg)}}
+.theme-8 .lock-prop-1{animation:ball-bounce .9s ease-in-out infinite alternate}
+@keyframes ball-bounce{to{transform:translateY(-25px) rotate(70deg)}}
+.theme-9 .lock-prop-0,.theme-9 .lock-prop-3{animation:food-wiggle 1.2s ease-in-out infinite alternate}
+@keyframes food-wiggle{to{transform:rotate(17deg) translateY(-8px)}}
+.theme-10 .lock-prop-1{animation:plane-fly 3.4s ease-in-out infinite}
+@keyframes plane-fly{0%{transform:translate(-30px,15px) rotate(-14deg)}50%,100%{transform:translate(28px,-12px) rotate(8deg)}}
+.theme-10 .lock-prop-2{animation:travel-roll 3.8s ease-in-out infinite alternate}
+@keyframes travel-roll{to{transform:translateX(26px) rotate(8deg)}}
+@media(max-width:480px){.lock-dialog{padding:18px 14px}.lock-scene{height:230px}.lock-hero{scale:.88}}
+@media(prefers-reduced-motion:reduce){.lock-dialog,.lock-prop,.lock-hero,.lock-shackle{animation:none!important;will-change:auto}}
+.intro{background:var(--card);border-left:5px solid var(--acc);padding:10px 14px;border-radius:8px}
+.sec{display:grid;grid-template-columns:minmax(230px,2fr) 3fr;gap:18px;align-items:start}
+@media (max-width:640px){.sec{grid-template-columns:1fr}}
+.murgle-card-button:focus-visible{outline:3px solid var(--selb);outline-offset:2px}
+.card:hover .card-avatar{animation:avatar-wave .7s ease-in-out infinite alternate}
+@keyframes avatar-wave{from{transform:rotate(-4deg) translateY(-1px)}to{transform:rotate(5deg) translateY(-4px)}}
+.player-modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(20,18,28,.72);backdrop-filter:blur(7px)}
+.player-modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:18px;background:rgba(20,18,28,.72);backdrop-filter:blur(7px);overflow-y:auto}
+.player-modal.hide{display:none!important}
+.player-card{position:relative;width:min(390px,92vw);min-height:590px;border-radius:28px;padding:22px 24px 28px;color:#17233a;text-align:center;overflow:hidden;background:linear-gradient(145deg,#dff5ff 0%,#b8dce9 48%,#80b2c8 100%);border:4px solid #effcff;box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 0 35px rgba(255,255,255,.7);transform-style:preserve-3d;animation:card-enter .28s ease-out}
+.player-card{position:relative;width:min(390px,92vw);max-height:calc(100vh - 36px);overflow-y:auto;overflow-x:hidden;min-height:min(590px,calc(100vh - 36px));border-radius:28px;padding:22px 24px 28px;color:#17233a;text-align:center;background:linear-gradient(145deg,#dff5ff 0%,#b8dce9 48%,#80b2c8 100%);border:4px solid #effcff;box-shadow:0 24px 70px rgba(0,0,0,.38),inset 0 0 35px rgba(255,255,255,.7);transform-style:preserve-3d;animation:card-enter .28s ease-out}
+@keyframes card-enter{from{opacity:0;transform:translateY(18px) scale(.94) rotateY(-4deg)}to{opacity:1;transform:none}}
+.player-card::before{content:"";position:absolute;inset:12px;border:2px solid rgba(25,93,126,.22);border-radius:19px;pointer-events:none}
+.player-close{position:absolute;z-index:3;top:17px;right:17px;width:38px;height:38px;border:0;border-radius:50%;background:#17233a;color:#fff;font-size:20px;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.player-rating{position:absolute;left:24px;top:34px;font-size:38px;font-weight:900;line-height:.9;color:#17233a}
+.player-rating small{display:block;font-size:11px;letter-spacing:.16em;margin-top:7px}
+.player-avatar-stage{position:relative;height:230px;margin:8px 25px 2px;display:grid;place-items:center;border-radius:50% 50% 18px 18px;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.9),rgba(125,190,210,.55) 46%,rgba(43,119,151,.12) 68%,transparent 69%)}
+.player-avatar-stage{position:relative;height:286px;margin:8px 12px 2px;display:grid;place-items:center;border-radius:50% 50% 18px 18px;background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.9),rgba(125,190,210,.55) 46%,rgba(43,119,151,.12) 68%,transparent 69%);perspective:900px}
+.player-avatar-stage::after{content:"";position:absolute;bottom:10px;width:150px;height:18px;border-radius:50%;background:rgba(25,67,91,.18);filter:blur(4px)}
+.player-avatar{position:relative;z-index:1;font-size:132px;line-height:1;filter:drop-shadow(0 10px 5px rgba(28,73,94,.22));animation:player-breathe 1.8s ease-in-out infinite alternate}
+@keyframes player-breathe{from{transform:translateY(3px) rotate(-2deg)}to{transform:translateY(-9px) rotate(2deg)}}
+.character-platform{position:absolute;z-index:2;bottom:7px;width:154px;height:30px;border:3px solid #effcff;border-radius:50%;background:linear-gradient(180deg,#e9fbff,#64a4bd 48%,#28738d);box-shadow:0 9px 12px rgba(28,73,94,.25)}
+.character-turntable{position:absolute;z-index:1;inset:0;display:grid;place-items:center}
+.character-spinner{position:absolute;top:7px;left:50%;width:176px;height:254px;transform:translateX(-50%);transform-style:preserve-3d;animation:character-turn 5s cubic-bezier(.4,.05,.6,.95) infinite;filter:drop-shadow(0 9px 5px rgba(28,73,94,.2))}
+@keyframes character-turn{0%,7%{transform:translateX(-50%) rotateY(0)}47%,53%{transform:translateX(-50%) rotateY(180deg)}93%,100%{transform:translateX(-50%) rotateY(360deg)}}
+.player-avatar-stage:hover .character-spinner{animation-duration:3.6s}
+.character-side{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden}
+.character-back{transform:rotateY(180deg)}
+.character-side svg{width:100%;height:100%;overflow:visible}
+.character-side .skin{fill:var(--sprite-skin)}
+.character-side .hair{fill:var(--sprite-hair)}
+.character-side .shirt{fill:var(--sprite-shirt)}
+.character-side .pants{fill:var(--sprite-pants)}
+.character-side .shoe{fill:#253044}
+.character-side .arm-skin{fill:none;stroke:var(--sprite-skin);stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+.character-side .arm-sleeve{fill:none;stroke:var(--sprite-shirt);stroke-width:17;stroke-linecap:round;stroke-linejoin:round}
+.character-side .eye{fill:#26384a}
+.character-side .tie{fill:#f6c94c}
+.character-side .backpack{fill:#e5a83f;stroke:#fff1ca;stroke-width:2}
+.character-spinner.bald .character-side .hair{display:none}
+.character-prop{position:absolute;z-index:3;right:18px;bottom:48px;font-size:36px;line-height:1;filter:drop-shadow(0 5px 4px rgba(28,73,94,.22));animation:emote-float 1.35s ease-in-out infinite alternate}
+@keyframes emote-float{to{transform:translateY(-9px) rotate(7deg)}}
+.player-avatar-stage.cook .character-prop{animation:emote-bite 2.5s ease-in-out infinite}
+@keyframes emote-bite{0%,15%{transform:translate(18px,0) rotate(28deg)}43%,58%{transform:translate(-106px,-96px) rotate(-17deg) scale(.76)}78%,100%{transform:translate(23px,4px) rotate(24deg)}}
+.player-avatar-stage.athlete .character-prop{animation:emote-ball 1s ease-in-out infinite alternate}
+@keyframes emote-ball{to{transform:translateY(-31px) rotate(100deg)}}
+.player-avatar-stage.tech .character-prop{animation:emote-type .45s steps(2,end) infinite alternate}
+@keyframes emote-type{to{transform:translateY(-5px) rotate(-8deg)}}
+.player-avatar-stage.artist .character-prop{animation:emote-paint 1.1s ease-in-out infinite alternate}
+@keyframes emote-paint{to{transform:translate(-18px,-9px) rotate(35deg)}}
+.player-avatar-stage.professor .character-prop{animation:emote-read 1.3s ease-in-out infinite alternate}
+@keyframes emote-read{to{transform:translate(-14px,-14px) rotate(-11deg)}}
+.player-avatar-stage.detective .character-prop{animation:emote-search 1.2s ease-in-out infinite alternate}
+@keyframes emote-search{to{transform:translate(-17px,-11px) rotate(22deg)}}
+.player-avatar-stage.travel .character-prop{animation:emote-pack 1.6s ease-in-out infinite alternate}
+@keyframes emote-pack{to{transform:translateX(-20px) rotate(-12deg)}}
+.player-avatar-stage.student-books .character-prop{animation:student-juggle .85s ease-in-out infinite alternate}
+@keyframes student-juggle{to{transform:translate(-19px,-30px) rotate(20deg)}}
+.player-avatar-stage.student-notes .character-prop{animation:student-note 1.1s ease-in-out infinite alternate}
+@keyframes student-note{to{transform:translate(-25px,-8px) rotate(-13deg)}}
+.player-avatar-stage.student-headphones .character-prop{animation:student-dance .5s ease-in-out infinite alternate}
+@keyframes student-dance{to{transform:translateY(-7px) rotate(14deg)}}
+.player-avatar-stage.student-glasses .character-prop{animation:student-glasses 1.2s ease-in-out infinite alternate}
+@keyframes student-glasses{to{transform:translate(-25px,-42px) rotate(-9deg)}}
+.profession-icon{position:absolute;z-index:2;right:20px;bottom:18px;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.78);border:2px solid rgba(25,93,126,.22);font-size:34px;box-shadow:0 6px 14px rgba(28,73,94,.18);animation:profession-float 1.5s ease-in-out infinite alternate}
+@keyframes profession-float{from{transform:translateY(2px) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+.player-avatar-stage.professor .player-avatar{animation:character-jump 1.05s ease-in-out infinite}
+.player-avatar-stage.athlete .player-avatar{animation:character-spin 1.8s cubic-bezier(.4,.1,.6,.9) infinite}
+.player-avatar-stage.cook .player-avatar{animation:character-wobble 1.1s ease-in-out infinite}
+.player-avatar-stage.tech .player-avatar{animation:character-glitch 1.4s steps(2,end) infinite}
+.player-avatar-stage.artist .player-avatar{animation:character-dance .9s ease-in-out infinite alternate}
+.player-avatar-stage.detective .player-avatar{animation:character-scout 1.7s ease-in-out infinite alternate}
+.player-avatar-stage.travel .player-avatar{animation:character-travel 1.5s ease-in-out infinite alternate}
+@keyframes character-jump{0%,100%{transform:translateY(6px) scale(1)}45%{transform:translateY(-18px) scale(.96,1.04)}55%{transform:translateY(-18px) scale(.96,1.04)}}
+@keyframes character-spin{0%{transform:rotate(-8deg) scale(.96)}50%{transform:rotate(8deg) scale(1.05)}100%{transform:rotate(-8deg) scale(.96)}}
+@keyframes character-wobble{0%,100%{transform:rotate(-4deg) translateX(-3px)}50%{transform:rotate(5deg) translateX(4px)}}
+@keyframes character-glitch{0%,100%{transform:translate(0)}25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-1px,-1px)}}
+@keyframes character-dance{from{transform:rotate(-7deg) translateX(-5px) translateY(2px)}to{transform:rotate(7deg) translateX(5px) translateY(-8px)}}
+@keyframes character-scout{from{transform:translateX(-8px) rotate(-3deg)}to{transform:translateX(8px) rotate(3deg)}}
+@keyframes character-travel{from{transform:translateY(3px) rotate(-2deg)}to{transform:translateY(-12px) rotate(4deg)}}
+.character-action{position:relative;margin:0;color:#315469;font-size:12px;font-weight:bold;letter-spacing:.04em}
+.player-name{position:relative;margin:4px 0 1px;font-size:25px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.player-id{position:relative;color:#4a6675;font-size:12px;font-weight:bold;letter-spacing:.14em}
+.player-stats{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:18px;text-align:left}
+.player-stat{min-height:68px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.64);border:1px solid rgba(39,94,117,.16);box-shadow:0 3px 10px rgba(48,103,125,.08)}
+.player-stat span{display:block;color:#5a7380;font-size:10px;font-weight:bold;text-transform:uppercase;letter-spacing:.09em}
+.player-stat strong{display:block;margin-top:3px;font-size:16px;color:#17233a}
+@media (max-width:480px){.player-card{min-height:560px;padding-inline:18px}.player-avatar-stage{height:210px}.player-avatar{font-size:118px}.player-rating{left:18px}}
+@media (prefers-reduced-motion:reduce){.card:hover .card-avatar,.player-avatar,.profession-icon{animation:none!important}.player-card{animation:none}}
+@media (max-width:480px){.player-card{min-height:0;padding:18px 16px 22px}.player-avatar-stage{height:270px;margin-inline:4px}.player-rating{left:18px}.character-spinner{scale:.9}}
+@media (prefers-reduced-motion:reduce){.card:hover .card-avatar,.character-spinner,.character-prop,.profession-icon{animation:none!important}.player-card{animation:none}}
+</style></head><body><main>
+<div id="home"><h1>🕵️ Detective Agency</h1><p class="sub">Solve each case to unlock the next unit. Good luck, Agents!</p><h2>📚 Unit mysteries</h2><div class="grid" id="tiles"></div><h2>🔎 Our crimes</h2><p class="sub">Fast finishers: new cases starring our own agents!</p><div class="grid" id="ctiles"></div>
+<p style="margin-top:30px"><button class="btn ghost" id="reset">Reset progress</button></p></div>
+<section id="landing" class="landing"><div class="landing-card"><div class="landing-art" aria-hidden="true">🕵️‍♀️🔎</div><h1>Are you ready detective?</h1><p class="sub">Step into the Detective Agency and solve the mysteries!</p><button class="btn" id="start">START</button></div></section>
+<section id="modes" class="hide"><button class="btn ghost" id="mode-back">← Back</button><h1>Choose your mission</h1><p class="sub">Pick a mystery collection to begin.</p><div class="mode-grid"><button class="tile mode-card" id="main-cases"><span class="mode-icon" aria-hidden="true">🔐</span><b>Main Cases</b><small>Ten unit mysteries. Solve them in order!</small></button><button class="tile mode-card" id="bonus-files"><span class="mode-icon" aria-hidden="true">🔎</span><b>Bonus Files</b><small>Twenty extra cases, from A to T.</small></button></div></section>
+<div id="home" class="hide"><div class="level-heading"><button class="btn ghost" id="levels-back">← Modes</button><h1 id="level-title"></h1></div><p class="sub" id="level-sub"></p><div class="grid" id="tiles"></div><p style="margin-top:30px"><button class="btn ghost" id="reset">Reset progress</button></p></div>
+<div id="case" class="hide"></div></main>
+<div id="bar" class="hide"><div class="in"><div id="msg"></div><div class="slot" id="s0"></div><div class="slot" id="s1"></div><div class="slot" id="s2"></div><div class="slot" id="s3"></div><button class="btn" id="chk">Check code</button></div></div>
+<div id="lockModal" class="lock-modal hide" role="dialog" aria-modal="true" aria-labelledby="lockTitle" aria-describedby="lockDescription"></div>
+<div id="playerModal" class="player-modal hide" role="dialog" aria-modal="true" aria-labelledby="playerName"></div>
+<script>
+// id|NAME|description|tag;tag;...
+K("00T",10,"The Cultural Hacker","Yesterday, we had a terrible cyber-attack! Someone deleted our cultural exchange presentation about Canada and Japan.","S-34 L-10 O-01 M-06",["S-37 S-34 S-27 S-19","L-11 L-12 L-10 L-04","O-03 O-02 O-08 O-01","M-01 M-04 M-03 M-06"],
+["The hacker wasn’t a girl, so discard all the girls! / He wasn’t short or tall: he was medium height. / He didn’t have curly hair. He had short straight dark hair and brown eyes. / Yesterday, he watched a lot of films about dinosaurs instead of studying.","He didn’t stay indoors, so discard all the indoor places! / He travelled to a green place. It wasn’t a hot desert or a loud beach. / It was outside and very quiet. / Many animals lived there among the trees.","He didn’t use a heavy object. He didn’t use a light object like a diary or some keys. / It was a medium-weight object and he carried it in his bag. / It had a screen and a keyboard, and he used it to connect to the internet from the trees!","He didn’t want to get rich. He didn’t want to cancel an exam. / He didn’t hate the city or the environment. / He had no reason: he didn’t want to study the culture of Canada. He was simply bored!"])];
+const H=["The Suspect","The Location","The Object","The Motive"],SL=["Suspect","Place","Object","Motive"];
+let st={solved:[],cs:[],marks:{}},cur=null,sel=[],mode="u",L=null;
+const UNIT_THEMES=[
+["Spies","🕵️","#9a5d10",["🔎","🕶️","🔦","🗝️"]],
+["School","🎒","#3976b8",["📚","✏️","🍎","🔔"]],
+["Thanksgiving","🦃","#a64b25",["🦃","🎃","🌽","🍂"]],
+["Christmas","🎄","#2f7d4f",["🎅","🦌","🛷","❄️"]],
+["Animals","🐾","#9456a5",["🦁","🐘","🦋","🌿"]],
+["Healthy Habits","🍎","#3d9a69",["🍎","💧","❤️","🏃"]],
+["Transport","🚂","#447b9b",["🚂","🚗","🚲","✈️"]],
+["Sports & Hobbies","⚽","#d28724",["⚽","🏀","🏆","🎾"]],
+["Food","🍽️","#c45c42",["🍕","🍓","🥖","🧁"]],
+["Travel","✈️","#5372bb",["✈️","🌍","🧳","🛂"]]
+];
+let st={solved:[],cs:[],marks:{}},cur=null,sel=[],mode="u",L=null,lockReturnFocus=null;
+try{const r=localStorage.getItem("murdle5");if(r)st=JSON.parse(r)}catch(e){}
+const save=()=>{try{localStorage.setItem("murdle5",JSON.stringify(st))}catch(e){}};
+const $=id=>document.getElementById(id);
+const SV=m=>m=="c"?(st.cs=st.cs||[]):st.solved,open=(i,m)=>i==0||SV(m).includes(i-1),MK=()=>mode=="c"?"c"+cur:cur;
+const isFemaleSuspect=id=>/^She\b|^The Principal\b|^The Cleaner\b|^The Chef\b/.test(P[id].d);
+const characterAvatar=id=>{
+ const p=P[id];
+ const female=/^She\b|^The Principal\b|^The Cleaner\b|^The Chef\b/.test(p.d);
+ const female=isFemaleSuspect(id);
+ const avatars=[
+  "🕵️","🕵️‍♀️","🧑‍🎨","🧑‍🚀","🧑‍🏫","🧑‍🔬","🧑‍💻","🧑‍🍳","🧑‍🎤","🧑‍🎭","🧑‍✈️","🧑‍🚒","🧑‍🌾","🧑‍⚕️","🧑‍🏭","🧑‍🔧","🧑‍🎓"
+ ];
+ if(/director|spy|agent/.test(text)) return ["detective","🔎","Detective"];
+ return ["detective","🔎","Agent"];
+};
+const studentActions=[
+ ["📚","juggling books","student-books"],
+ ["📝","writing detective notes","student-notes"],
+ ["🎧","dancing to headphones","student-headphones"],
+ ["🤓","adjusting glasses","student-glasses"]
+];
+const roleActions={
+ cook:["🥖","taking a bite of bread"],
+ athlete:["⚽","practicing a sport"],
+ tech:["💻","working on a computer"],
+ artist:["🎨","painting a picture"],
+ professor:["📚","reading a school book"],
+ travel:["🧳","packing for a trip"],
+ detective:["🔎","searching for clues"]
+};
+function studentInfo(id){
+ const p=P[id],tags=p.t,female=isFemaleSuspect(id),height=tags.find(t=>/^(Tall|Medium|Short)$/.test(t)),eyes=tags.find(t=>/eyes/i.test(t))||"dark eyes";
+ const bald=tags.some(t=>/^(Bald|No hair)$/i.test(t)),style=tags.find(t=>/^(Straight|Curly|Wavy) hair$/i.test(t));
+ const color=tags.find(t=>/^(Black|Brown|Dark|Blonde|Red|Grey|White)( hair)?$/i.test(t));
+ const hair=bald?"no hair":`${style?style.replace(/ hair$/i,"").toLowerCase()+" ":""}${color?color.replace(/ hair$/i,"").toLowerCase()+" hair":"hair"}`;
+ const heightText=height=="Medium"?"medium height":(height||"average").toLowerCase();
+ const activities=p.d.split(/(?<=[.!?])\s+/).filter(sentence=>/\b(love|loves|like|likes|enjoy|enjoys|play|plays|playing|reading|painting|writing|drawing|singing|dancing|swimming|riding|skateboarding|photograph|building|music|LEGO|guitar|video games|speaks many|knows a lot)\b/i.test(sentence)&&!/\b(retired|works? at|drives? a|is a (farmer|spy|director)|has got a restaurant|cleans the|cooks food)\b/i.test(sentence));
+ return {name:`Student ${Number(id.split("-")[1])}`,description:`A ${female?"girl":"boy"} student detective. ${female?"She":"He"} is ${heightText} and has got ${hair} and ${eyes.toLowerCase()}.${activities.length?` ${activities.join(" ")}`:""}`};
+}
+function characterLook(id,isStudent,role){
+ const number=Number(id.split("-")[1]||1),tags=P[id].t.join(" ").toLowerCase();
+ const skin=["#f5c9a5","#d9a47e","#a96d50","#f0b994"][number%4];
+ const hair=/blonde/.test(tags)?"#d8b254":/red/.test(tags)?"#a94c38":/white/.test(tags)?"#ddd9d3":/grey/.test(tags)?"#85858c":/brown/.test(tags)?"#55392c":/black|dark/.test(tags)?"#2d2930":"#49332a";
+ const shirts=isStudent?["#3976b8","#388a91","#6973bd"]:({
+  cook:"#fff4df",athlete:"#398357",tech:"#5064a8",artist:"#a85b8b",
+  professor:"#5279a2",travel:"#bd7536",detective:"#46556b"
+ }[role]||"#5279a2");
+ const pants=isStudent?"#263d61":"#3d4658";
+ return `--sprite-skin:${skin};--sprite-hair:${hair};--sprite-shirt:${Array.isArray(shirts)?shirts[number%shirts.length]:shirts};--sprite-pants:${pants}`;
+}
+function characterSvg(isBack,isStudent){
+ return `<svg viewBox="0 0 180 250" aria-hidden="true" focusable="false">
+ <path class="pants" d="M59 137h62l-5 66H94l-4-39-5 39H58z"/>
+ <path class="arm-skin" d="M61 99 45 126l-2 20M119 99l16 27 2 20"/>
+ <path class="shirt" d="M64 81h52l14 18-12 17-4 27H66l-4-27-12-17z"/>
+ <path class="arm-sleeve" d="m62 98-9 17m65-17 9 17"/>
+ <path class="skin" d="M40 143q4-5 8 0l1 10q-5 6-10 0zm108 0q-4-5-8 0l-1 10q5 6 10 0z"/>
+ <path class="shoe" d="M59 199h27l2 24q-11 6-31 1l-4-7zm35 0h21l8 20q-8 9-29 5z"/>
+ <rect class="skin" x="78" y="66" width="24" height="24" rx="8"/>
+ <circle class="skin" cx="90" cy="45" r="27"/>
+ <path class="hair" d="M63 47q-3-30 27-32 31 2 27 33l-7-7-4-17q-15 12-35 8l-2 16z"/>
+ ${isBack?`<path class="hair" d="M64 42q-1 31 12 34l-2-25zm52 0q1 31-12 34l2-25z"/>
+ ${isStudent?'<path class="backpack" d="M68 92q22-13 44 0l8 39-15 9-4-32H79l-4 32-15-9z"/>':""}`:
+ `<ellipse class="eye" cx="80" cy="47" rx="2.5" ry="3.5"/><ellipse class="eye" cx="100" cy="47" rx="2.5" ry="3.5"/>
+ <path d="M84 60q6 5 12 0" fill="none" stroke="#874f48" stroke-width="2.5" stroke-linecap="round"/>
+ ${isStudent?'<path class="tie" d="m86 88 8 0-2 8 5 25-7 7-7-7 5-25z"/>':""}`}
+ </svg>`;
+}
+function closePlayer(){ $("playerModal").classList.add("hide"); $("playerModal").innerHTML=""; }
+function openPlayer(id){
+ const p=P[id];
+ const tags=p.t;
+ const height=tags.find(t=>/Tall|Medium|Short/.test(t))||"Unknown";
+ const eyes=tags.find(t=>/eyes/.test(t))||"Unknown";
+ const hair=tags.find(t=>/hair|Bald/.test(t))||"Unknown";
+ const style=tags.find(t=>/hair/.test(t))||"Unknown";
+ const hairTag=tags.find(t=>/^(Black|Brown|Dark|Blonde|Red|Grey|White)( hair)?$|^(Bald|No hair)$/i.test(t));
+ const hair=hairTag?hairTag.replace(/^(Black|Brown|Dark|Blonde|Red|Grey|White)$/i,"$1 hair"):"Unknown";
+ const style=tags.find(t=>/^(Straight|Curly|Wavy) hair$/i.test(t))||"Unknown";
+ const n=Number(id.split("-")[1]||1);
+ const rating=Math.min(99,77+(n%18));
+ const [professionClass,professionIcon,professionName]=professionDetails(id);
+ const [professionClass,professionIcon,professionName]=professionDetails(id),isStudent=mode=="c";
+ const student=studentInfo(id),displayName=isStudent?student.name:p.n,studentAction=studentActions[(n-1)%studentActions.length];
+ const action=isStudent?studentAction:roleActions[professionClass]||roleActions.detective,roleClass=isStudent?studentAction[2]:professionClass;
+ const icon=action[0],actionText=action[1],spriteStyle=characterLook(id,isStudent,professionClass),bald=tags.some(t=>/^(Bald|No hair)$/i.test(t));
+ const characterClass=`${roleClass}${bald?" bald":""}`,displayRole=isStudent?"Student detective":professionName;
+ const modal=$("playerModal");
+ modal.innerHTML=`<div class="player-card" role="document">
+  <button class="player-close" type="button" aria-label="Close player card">✕</button>
+  <div class="player-rating">${rating}<small>AGENT</small></div>
+  <div class="player-avatar-stage ${professionClass}"><div class="player-avatar" aria-label="${p.n} avatar">${characterAvatar(id)}</div><div class="profession-icon" title="${professionName}" aria-label="${professionName}">${professionIcon}</div></div>
+  <h2 class="player-name" id="playerName">${p.n}</h2>
+  <div class="player-id">${id} · CHARACTER CARD</div>
+  <div class="player-rating">${rating}<small>${isStudent?"STUDENT":"AGENT"}</small></div>
+  <div class="player-avatar-stage ${isStudent?"student-showcase ":""}${roleClass}">
+   <div class="character-turntable" role="img" aria-label="${displayName}, full-body character, ${actionText}">
+    <div class="character-spinner ${characterClass}" style="${spriteStyle}">
+     <div class="character-side character-front">${characterSvg(false,isStudent)}</div>
+     <div class="character-side character-back">${characterSvg(true,isStudent)}</div>
+    </div>
+    <div class="character-platform" aria-hidden="true"></div>
+    <span class="character-prop" aria-hidden="true">${icon}</span>
+   </div>
+   <div class="profession-icon" title="${displayRole}" aria-label="${displayRole}">${isStudent?"🎒":professionIcon}</div>
+  </div>
+  <p class="character-action">Action: ${actionText}</p>
+  <h2 class="player-name" id="playerName">${displayName}</h2>
+  <div class="player-id">${id} · ${isStudent?"STUDENT DETECTIVE":"CHARACTER CARD"}</div>
+  <div class="player-stats">
+   <div class="player-stat"><span>Height</span><strong>${height}</strong></div>
+   <div class="player-stat"><span>Eyes</span><strong>${eyes.replace(" eyes","")}</strong></div>
+ </div>`;
+ modal.classList.remove("hide");
+}
+function home(){cur=null;$("case").classList.add("hide");$("bar").classList.add("hide");$("home").classList.remove("hide");
+const tl=(a,m)=>a.map((u,i)=>{const d=SV(m).includes(i),o=open(i,m);return `<button class="tile ${d?"done":""} ${o?"":"locked"}" data-i="${i}" data-m="${m}"><span class="st">${d?"✅":o?"🔍":"🔒"}</span><b>${m=="c"?"Case #"+u[5]:"Unit "+(i+1)}</b><small>${m=="c"?"Unit "+u[6]+" · ":""}${u[0]}</small></button>`}).join("");
+$("tiles").innerHTML=tl(U,"u");$("ctiles").innerHTML=tl(C,"c");
+function landing(){["modes","home","case"].forEach(id=>$(id).classList.add("hide"));$("bar").classList.add("hide");$("landing").classList.remove("hide");scrollTo(0,0)}
+function chooseMode(m){mode=m;home()}
+function home(){cur=null;$("landing").classList.add("hide");$("modes").classList.add("hide");$("case").classList.add("hide");$("bar").classList.add("hide");$("home").classList.remove("hide");
+const isMain=mode=="u",items=isMain?U:C;
+$("level-title").textContent=isMain?"Main Cases":"Bonus Files";
+$("level-sub").textContent=isMain?"Solve each unit mystery to unlock the next. Completed units stay open.":"Solve each bonus file to unlock the next. Completed files stay open.";
+$("tiles").innerHTML=items.map((u,i)=>{const d=SV(mode).includes(i),o=open(i,mode),state=d?"completed":o?"unlocked":"locked";
+if(isMain){const [theme,icon,color]=UNIT_THEMES[i];return `<button class="tile unit-tile ${d?"done":""} ${o?"":"locked"}" data-i="${i}" data-m="u" aria-label="Unit ${i+1}: ${theme}, ${state}"><span class="unit-lock ${d?"done":o?"open":"locked"}" style="--lock-color:${color}" aria-hidden="true"><span>${icon}</span>${d?'<b class="lock-check">✓</b>':""}</span><b>Unit ${i+1}: ${theme}</b><small>${u[0]} · ${state}</small></button>`}
+const letter=String.fromCharCode(65+i);return `<button class="tile bonus-tile ${d?"done":""} ${o?"":"locked"}" data-i="${i}" data-m="c" aria-label="Bonus File ${letter}, ${state}"><span class="magnifier" aria-hidden="true">${d?"🔍✅":"🔎"}</span><b>File ${letter}</b><small>${state}</small></button>`}).join("");
+scrollTo(0,0)}
+function showLockedUnit(i,trigger){
+const [theme,icon,color,props]=UNIT_THEMES[i],previous=UNIT_THEMES[i-1]?.[0]||"the previous unit",modal=$("lockModal");
+lockReturnFocus=trigger;
+modal.innerHTML=`<div class="lock-dialog">
+<button class="lock-close" id="lock-close" type="button" aria-label="Close locked level">✕</button>
+<div class="lock-scene theme-${i+1}" style="--lock-color:${color}" aria-hidden="true">
+${props.map((symbol,n)=>`<span class="lock-prop lock-prop-${n}">${symbol}</span>`).join("")}
+<div class="lock-hero"><svg viewBox="0 0 140 180" role="img" aria-label="${theme} padlock">
+<title>${theme} padlock</title><path class="lock-shackle" d="M43 78V49a27 27 0 0 1 54 0v29"></path>
+<rect class="lock-body" x="20" y="70" width="100" height="96" rx="18"></rect>
+<text class="lock-icon" x="70" y="111" text-anchor="middle" dominant-baseline="middle">${icon}</text>
+<circle cx="70" cy="137" r="7" fill="#fff4d6"></circle><path d="M66 140h8l4 13H62z" fill="#fff4d6"></path>
+</svg></div></div>
+<h2 id="lockTitle">Level locked</h2>
+<p id="lockDescription">Solve Unit ${i}: ${previous} to unlock Unit ${i+1}: ${theme}.</p>
+</div>`;
+modal.classList.remove("hide");
+modal.querySelector("#lock-close").focus();
+}
+function closeLockScene(){
+const modal=$("lockModal");
+modal.classList.add("hide");modal.innerHTML="";
+if(lockReturnFocus?.isConnected)lockReturnFocus.focus();
+lockReturnFocus=null;
+}
+function show(i,md="u"){mode=md;L=md=="c"?C:U;cur=i;sel=[null,null,null,null];const u=L[i],an=u[2][2][0]=="A";
+$("home").classList.add("hide");$("case").classList.remove("hide");$("bar").classList.remove("hide");
+const m=st.marks[MK()]||(st.marks[MK()]={c:[],k:[]});
+$("case").innerHTML=`<p><button class="btn ghost" id="back">← All units</button></p><h1>${mode=="c"?"Case #"+u[5]+": ":"Unit "+(i+1)+": "}${u[0]}</h1><p class="intro">${u[1]}<br>Read the clues on the clipboard. Tap a clue to cross it out. Tap ✕ to eliminate a card. Tap a card to choose it.</p>`+
+const m=st.marks[MK()]||(st.marks[MK()]={c:[],k:[]}),studentMode=mode=="c";
+$("case").innerHTML=`<p><button class="btn ghost" id="back">← All levels</button></p><h1>${mode=="c"?"Bonus File "+String.fromCharCode(65+i)+": ":"Unit "+(i+1)+": "}${u[0]}</h1><p class="intro">${u[1]}<br>Read the clues on the clipboard. Tap a clue to cross it out. Tap ✕ to eliminate a card. Tap a card to choose it.</p>`+
+[0,1,2,3].map(k=>{const h=(k==2&&an)?"The Animal Witness":H[k];
+return `<h2>Clue ${k+1}: ${h}</h2><div class="sec"><div class="clip"><div class="paper"><h3>CLUES</h3><ul>${u[4][k].map((t,j)=>`<li data-c="${k}-${j}" class="${m.c.includes(k+"-"+j)?"x":""}">${t}</li>`).join("")}</ul></div></div><div class="cards">${u[3][k].map(id=>{const p=P[id],ty=id[0];return `<div class="card ${ty} ${m.k.includes(id)?"out":""}" data-k="${k}" data-id="${id}"><div class="hd"><span>${LB[ty]}</span><span>${id}</span></div><button class="rm" data-rm="${id}" title="Eliminate">✕</button><div class="bd">${ty=="S"?`<span class="card-avatar" aria-hidden="true">${characterAvatar(id)}</span>`:""}<b>${p.n}</b>${p.d}<div class="tags">${p.t.map(x=>`<span>${x}</span>`).join("")}</div>${ty=="S"?`<button class="murgle-card-button" type="button" data-view="${id}" aria-label="View Murgle Card for ${p.n}">View Murgle Card</button>`:""}</div></div>`}).join("")}</div></div>`}).join("");
+return `<h2>Clue ${k+1}: ${h}</h2><div class="sec"><div class="clip"><div class="paper"><h3>CLUES</h3><ul>${u[4][k].map((t,j)=>`<li data-c="${k}-${j}" class="${m.c.includes(k+"-"+j)?"x":""}">${t}</li>`).join("")}</ul></div></div><div class="cards">${u[3][k].map(id=>{const p=P[id],ty=id[0],suspect=studentMode?studentInfo(id):{name:p.n,description:p.d};return `<div class="card ${ty} ${m.k.includes(id)?"out":""}" data-k="${k}" data-id="${id}"><div class="hd"><span>${LB[ty]}</span><span>${id}</span></div><button class="rm" data-rm="${id}" title="Eliminate">✕</button><div class="bd">${ty=="S"?`<span class="card-avatar" aria-hidden="true">${studentMode?"🎒":characterAvatar(id)}</span>`:""}<b>${suspect.name}</b>${suspect.description}<div class="tags">${p.t.map(x=>`<span>${x}</span>`).join("")}</div>${ty=="S"?`<button class="murgle-card-button" type="button" data-view="${id}" aria-label="View character showcase for ${suspect.name}">View Character Showcase</button>`:""}</div></div>`}).join("")}</div></div>`}).join("");
+slots();$("msg").textContent="";scrollTo(0,0)}
+function slots(){for(let k=0;k<4;k++){const a=sel[k],an=L[cur][2][2][0]=="A";$("s"+k).innerHTML=`<span>${k==2&&an?"Animal":SL[k]}</span>${a?P[a].n:"—"}`}
+function slots(){for(let k=0;k<4;k++){const a=sel[k],an=L[cur][2][2][0]=="A";$("s"+k).innerHTML=`<span>${k==2&&an?"Animal":SL[k]}</span>${a?(mode=="c"?studentInfo(a).name:P[a].n):"—"}`}
+document.querySelectorAll(".card").forEach(e=>e.classList.toggle("sel",sel[+e.dataset.k]==e.dataset.id))}
+document.addEventListener("click",e=>{
+const t=e.target;
+if(t.closest("#start")){ $("landing").classList.add("hide");$("modes").classList.remove("hide");scrollTo(0,0);return}
+if(t.closest("#mode-back")){landing();return}
+if(t.closest("#main-cases")){chooseMode("u");return}
+if(t.closest("#bonus-files")){chooseMode("c");return}
+if(t.closest("#levels-back")){$("home").classList.add("hide");$("modes").classList.remove("hide");scrollTo(0,0);return}
+if(t.closest("#lock-close")||t.id=="lockModal"){closeLockScene();return}
+if(t.closest(".player-close")||t.id=="playerModal"){closePlayer();return}
+if(t.closest("#reset")){if(confirm("Delete all progress?")){st={solved:[],cs:[],marks:{}};save();home()}return}
+if(t.closest("#back")){home();return}
+const tl=t.closest(".tile");if(tl){if(!tl.classList.contains("locked"))show(+tl.dataset.i,tl.dataset.m);else{tl.classList.add("shake");setTimeout(()=>tl.classList.remove("shake"),400)}return}
+const tl=t.closest(".tile");if(tl){if(!tl.classList.contains("locked"))show(+tl.dataset.i,tl.dataset.m);else if(tl.dataset.m=="u")showLockedUnit(+tl.dataset.i,tl);else{tl.classList.add("shake");setTimeout(()=>tl.classList.remove("shake"),400)}return}
+const li=t.closest(".paper li");if(li){li.classList.toggle("x");const m=st.marks[MK()],k=li.dataset.c;m.c=li.classList.contains("x")?[...m.c,k]:m.c.filter(x=>x!=k);save();return}
+const rm=t.closest(".rm");if(rm){const m=st.marks[MK()],id=rm.dataset.rm,on=!m.k.includes(id);m.k=on?[...m.k,id]:m.k.filter(x=>x!=id);rm.closest(".card").classList.toggle("out",on);save();return}
+const view=t.closest(".murgle-card-button");if(view){openPlayer(view.dataset.view);return}
+if(t.closest("#chk")){const ans=L[cur][2],msg=$("msg");
+if(sel.some(x=>!x)){msg.textContent="Choose one card for each clue first!";return}
+if(sel.every((x,k)=>x==ans[k])){const S=SV(mode);if(!S.includes(cur))S.push(cur);save();
+msg.innerHTML=`🎉 Case solved! Great job, Agents! ${cur<L.length-1?`<button class="btn" id="nx">Next case →</button>`:"You solved every case! 🏆"}`}
+msg.innerHTML=`🎉 Mystery solved! Great job, Detectives! ${cur<L.length-1?`<button class="btn" id="nx">${mode=="u"?"Next unit":"Next file"} →</button>`:"You solved every mystery! 🏆"}`}
+else{msg.textContent="❌ Not yet. Read the clues again and check your cards!";const b=$("bar");b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400)}return}
+if(t.id=="nx")show(cur+1,mode)});
+document.addEventListener("keydown",e=>{if(e.key=="Escape")closePlayer()});
+home();
+document.addEventListener("keydown",e=>{
+if(!$("lockModal").classList.contains("hide")){
+if(e.key=="Escape"){closeLockScene();return}
+if(e.key=="Tab"){e.preventDefault();$("lock-close").focus()}
+return
+}
+if(e.key=="Escape")closePlayer()
+});
+landing();
+</script></body></html>
